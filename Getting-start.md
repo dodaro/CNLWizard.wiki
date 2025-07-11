@@ -25,7 +25,7 @@ SAT also requires:
 # Usage
 Generate grammar and Python functions
 ```
-python3 src/main.py -g YAML`
+python3 src/main.py -g YAML
 ```
 where YAML is the file containing the CNL specification in YAML format.
 

@@ -25,12 +25,12 @@ SAT also requires:
 # Usage
 Generate grammar and Python functions
 ```
-python3 src/main.py -g {YAML}`
+python3 src/main.py -g YAML`
 ```
 where YAML is the file containing the CNL specification in YAML format.
 
 Compile the CNL
 ```
-python3 src/main.py -c {GRAMMAR} {PY_FUNCTIONS} {CNL}
+python3 src/main.py -c GRAMMAR PY_FUNCTIONS CNL
 ```
 where GRAMMAR is the generated grammar in Lark format, PY_FUNCTIONS is the file containing the implemented Python functions, and CNL is the CNL text that will be translated.

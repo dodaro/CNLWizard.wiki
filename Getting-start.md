@@ -14,8 +14,7 @@ SAT also requires:
 - sympy: `pip install sympy`
 
 # Usage
-CNLWizard is a two-phase tool. 
-The first phase generates grammar and Python functions
+Generate grammar and Python functions
 ```
 python3 src/main.py -g {YAML}`
 ```

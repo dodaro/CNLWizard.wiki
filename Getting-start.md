@@ -3,7 +3,7 @@ CNLWizard is a tool developed to facilitate the specification of Controlled Natu
 It operates through two main computational steps. 
 The former corresponds to the generation of a formal grammar and the imperative functions specifying how each grammar element should be compiled, while the latter makes use of the components generated in the first step for the actual translation of a CNL file into a target language representation. 
 
-For the first step, CNLWizard expects a YAML file (see https://yaml.org/ for the syntax of YAML) specifying a set of commands. CNLWizard generates a grammar and a Python file containing the corresponding imperative functions. 
+For the first step, CNLWizard expects a YAML file (see https://yaml.org/ for the syntax of YAML) specifying a set of commands. After processing the YAML file, CNLWizard generates a grammar and a Python file containing the corresponding imperative functions. 
 
 In the second step, CNLWizard applies the generated grammar to parse a CNL file, automatically producing an AST, and then it obtains the translated CNL by evaluating each node of the tree with the corresponding functions generated in the previous step.
 

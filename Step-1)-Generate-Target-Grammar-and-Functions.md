@@ -36,6 +36,28 @@ Finally, the grammar can recognize, e.g.:
 There is a node.
 ```
 
+## Importing rules
+First, you have to add to the command line the following flag:
+```bash
+-i import_folder
+``` 
+where `import_folder` is the folder containing your implementations.
+The syntax to import rules is:
+```yaml
+import:
+  - from: cnl_wizard
+    rules:
+      - rule_name
+    target: [target_lang]
+    source: [source_lang]
+  - from: lib
+    rules:
+      - test
+    target: [target_lang]
+    source: [source_lang]
+```
+
+
 ## Grouping rules
 ```yaml
 start:

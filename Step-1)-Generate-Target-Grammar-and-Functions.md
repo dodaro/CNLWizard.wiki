@@ -71,8 +71,16 @@ proposition:
     concat: ","
 ```
 This allows to have a concatenation of `simple_prosition` with the comma symbol.
+The `concat` will also generate an already implemented Python function that handles the concatenation. Obviously, it can be modified as needed.
+```python
+def simple_proposition_concat(*args): 
+    res = ''
+    for arg in args:
+        res += arg + ' '
+    return res
+```
 
-Example of CNL
+Example of CNL:
 ```
 There is a knot.
 Alice is a waiter, John is a chef.

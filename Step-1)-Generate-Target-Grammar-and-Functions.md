@@ -82,6 +82,6 @@ def simple_proposition_concat(*args):
 
 Example of CNL:
 ```
-There is a knot.
+There is a node.
 Alice is a waiter, John is a chef.
 ```

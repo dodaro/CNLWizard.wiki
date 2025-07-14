@@ -54,16 +54,11 @@ proposition: any+ "," where_token
 
 An intuitive example is:
 ```
-There is a node with id equal to X, where X is between 1 and 8.
+There is a node with id equal to X, where X is between 1 and 3.
 ```
 Then, this proposition, before being compiled, is converted into:
 ```
-There is a node with id equal to X
-There is a node with id equal to X
-There is a node with id equal to X
-There is a node with id equal to X
-There is a node with id equal to X
-There is a node with id equal to X
-There is a node with id equal to X
-There is a node with id equal to X
+There is a node with id equal to 1.
+There is a node with id equal to 2.
+There is a node with id equal to 3.
 ```

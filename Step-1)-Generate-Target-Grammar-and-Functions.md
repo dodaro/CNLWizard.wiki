@@ -33,5 +33,47 @@ Note that the non-terminal symbols are passed as arguments.
 
 Finally, the grammar can recognize, e.g.: 
 ```
-There is a node
+There is a node.
+```
+
+## Grouping rules
+```yaml
+start:
+  syntax: (proposition ".")+
+
+proposition:
+  - name: fact
+    syntax: '"There is a" string'
+
+  - name: simple_proposition
+    syntax: 'string "is a" string'
+```
+You can group rules under a common non-terminal symbol by providing a list. Each element must have a `name` and optionally a `syntax`.
+
+Example of a recognized CNL:
+```
+There is a node.
+Alice is a waiter.
+```
+
+## Concat keyword
+Rules can be enriched with the `concat` keyword for concatenation.
+```yaml
+start:
+  syntax: (proposition ".")+
+
+proposition:
+  - name: fact
+    syntax: '"There is a" string'
+
+  - name: simple_proposition
+    syntax: 'string "is a" string'
+    concat: ","
+```
+This allows to have a concatenation of `simple_prosition` with the comma symbol.
+
+Example of CNL
+```
+There is a knot.
+Alice is a waiter, John is a chef.
 ```

@@ -85,3 +85,39 @@ Example of CNL:
 There is a node.
 Alice is a waiter, John is a chef.
 ```
+
+## Operation keyword
+```yaml
+operation:
+  - name: math
+    operators:
+      sum: '+'
+      difference: '-'
+    syntax: '"The" math_operator "between" math_operand "and" math_operand'
+```
+This command is similar to the definition of a new non-terminal symbol. However, it additionally requires the `operators` keyword containing a mapping between the CNL expression and the corresponding translation. Then, the tool will generate an already implemented Python function.
+E.g.:
+```
+The sum between 1 and 2
+```
+is converted into:
+```
+1+2
+```
+
+## Entity and attribute keywords
+```yaml
+entity:
+  - name: simple_entity
+
+attribute:
+  - name: attribute
+```
+`entity` and `attribute` are two special keywords that come already implemented, both in the grammar syntax and in the Python function.
+The syntax can be overridden as needed by adding the `syntax` keyword in the definition.
+In the following, the corresponding generated EBNF grammar:
+```ebnf
+simple_entity: ("A" | "An" | "a" | "an")? string attribute
+entity: simple_entity
+attribute: "with" ("a" | "an")? string "equal to"? (string | number)
+```

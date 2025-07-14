@@ -36,6 +36,15 @@ Finally, the grammar can recognize, e.g.:
 There is a node.
 ```
 
+## Target languages
+It is possible to define different target formalisms, which share the same grammar but different Python function implementations. 
+```yaml
+start:
+    syntax: (proposition ".")*
+    target: [asp, cp, smt]
+```
+With this example, CNLWizard generates three different Python files for the three target formalisms: `asp`, `cp`, `smt`.
+
 ## Importing rules
 First, you have to add to the command line the following flag:
 ```bash
@@ -54,9 +63,16 @@ import:
     rules:
       - test
     target: [target_lang]
-    source: [source_lang]
+    source: [lib_lang]
 ```
+With `from` you declare which file to import from, and it must be contained in the folder passed in the command (`cnl_wizard` is used to import from internal libraries, so it must not be in the folder).
+`rules` is used for the name of the rules to be imported.
+`target` is your target language,
+` source` is the target declared in the file you want to import from. 
+In the example, from `cnl_wizard` the `rule_name` rule is imported and it is imported from `source_lang` (so that we have the corresponding Python function) for my `target_lang` language. 
 
+For Python functions, the tool expects that there is a Python file in the directory with a name corresponding to the source requested in the YAML.
+In the example in `import_folder/lib.yaml`, there must be `lib_lang` as target defined in the yaml and the file `py_lib_lang.py` (the prefix `py_` is optional) for the Python functions.
 
 ## Grouping rules
 ```yaml

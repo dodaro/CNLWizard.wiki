@@ -38,3 +38,32 @@ class Signature:
     def __str__(self):
         return f'{self.name}({",".join(map(str, self.fields.values()))})'
 ```
+
+## Variable substitution
+You can specify variables in the CNL, and if you specify their domain, they will be grounded. 
+The following syntax is supported for specifying the variables domain:
+```ebnf
+proposition: any+ "," where_token
+                any: /.+?/ 
+                ?where_token.1: where_token_between | where_token_one_of | where_distinct | where_token "," where_token
+                where_token_between: "where" LABEL "is" [respectively] "between" NUMBER "and" NUMBER 
+                where_token_one_of: "where" LABEL "is" [respectively] "one" "of" (CNAME | NUMBER) (","? "and"? (CNAME | NUMBER))*
+                where_distinct: "where" LABEL (","? "and"? LABEL)+ "are distinct"
+                respectively: "respectively"
+```
+
+An intuitive example is:
+```
+There is a node with id equal to X, where X is between 1 and 8.
+```
+Then, this proposition, before being compiled, is converted into:
+```
+There is a node with id equal to X
+There is a node with id equal to X
+There is a node with id equal to X
+There is a node with id equal to X
+There is a node with id equal to X
+There is a node with id equal to X
+There is a node with id equal to X
+There is a node with id equal to X
+```

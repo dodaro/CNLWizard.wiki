@@ -9,9 +9,29 @@ proposition:
 ```
 In this example, CNLWizard generates two grammar rules: `start` and `proposition`. To define a new rule, simply add a new dictionary entry where the key is the rule name, and the nested `syntax` key defines the rule body. The `syntax` supports [EBNF](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form).
 
-* `string`, `word`, `int`, `float`, and `number` are already defined rules supporting the corresponding type.
+The non-terminal symbols `string`, `word`, `int`, `float`, and `number` are already defined rules supporting the corresponding type.
 * `string`: supports a mixed case string with digits and underscore ("_")
 * `word`: same as string but starts with a lowercase letter
 * `int`: an integer number
 * `float`: a float number
 * `number`: an int or float
+
+Back to the example, executing the tool on that YAML config file will generate the grammar and a Python file containing the following code:
+```python
+from CNLWizard.cnl_wizard_compiler import CnlWizardCompiler
+
+
+def start(*proposition):
+    raise NotImplementedError
+
+
+def proposition(string):
+    raise NotImplementedError
+```
+These are the two grammar rules defined in the YAML file and require an implementation by the user.
+Note that the non-terminal symbols are passed as arguments.
+
+Finally, the grammar can recognize, e.g.: 
+```
+There is a node
+```

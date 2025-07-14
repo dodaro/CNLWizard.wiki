@@ -1,4 +1,4 @@
-# Defining a grammar rule
+## Defining a grammar rule
 Each grammar begins with the `start` rule. Below is an example of a simple grammar definition:
 ```yaml
 start:
